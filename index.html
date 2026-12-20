@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KDP Manuscript Checker</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f6f8;color:#202936;margin:0;padding:20px}
+.container{max-width:850px;margin:auto}
+header{background:#183b35;color:white;padding:25px;border-radius:14px}
+h1{margin:0 0 10px}
+.panel{background:white;padding:20px;margin-top:18px;border-radius:12px;box-shadow:0 2px 8px #0001}
+textarea{width:100%;min-height:230px;padding:14px;border:1px solid #ccc;border-radius:8px;font-size:15px;line-height:1.6}
+button{background:#176b50;color:white;border:0;padding:12px 18px;border-radius:7px;font-weight:bold;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#edf5f1;padding:16px;border-radius:9px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#176b50}
+.check{padding:12px 0;border-bottom:1px solid #eee}
+input[type=checkbox]{margin-right:9px}
+small{color:#64748b}
+@media(max-width:500px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>KDP Manuscript Checker</h1>
+<p>A simple preparation tool for independent authors.</p>
+</header>
+
+<div class="panel">
+<h2>Manuscript Analyzer</h2>
+<p>Paste your manuscript text below to analyze its basic structure.</p>
+<textarea id="manuscript" placeholder="Paste your manuscript text here..."></textarea>
+<button onclick="analyze()">Analyze Manuscript</button>
+</div>
+
+<div class="panel">
+<h2>Manuscript Statistics</h2>
+<div class="stats">
+<div class="stat"><strong id="words">0</strong>Words</div>
+<div class="stat"><strong id="chapters">0</strong>Chapters</div>
+<div class="stat"><strong id="characters">0</strong>Characters</div>
+</div>
+<p id="result"><small>Your analysis will appear here.</small></p>
+</div>
+
+<div class="panel">
+<h2>Publishing Preparation Checklist</h2>
+<div id="checklist">
+<div class="check"><label><input type="checkbox"> Title page included</label></div>
+<div class="check"><label><input type="checkbox"> Copyright page included</label></div>
+<div class="check"><label><input type="checkbox"> Table of contents reviewed</label></div>
+<div class="check"><label><input type="checkbox"> Chapter headings checked</label></div>
+<div class="check"><label><input type="checkbox"> Spelling and grammar reviewed</label></div>
+<div class="check"><label><input type="checkbox"> Images and illustrations checked</label></div>
+<div class="check"><label><input type="checkbox"> Page layout reviewed</label></div>
+<div class="check"><label><input type="checkbox"> Final manuscript proofread</label></div>
+</div>
+<p id="progress">0 of 8 tasks completed</p>
+</div>
+
+<footer style="text-align:center;padding:25px">
+<small>Open-source project for independent authors.</small>
+</footer>
+</div>
+
+<script>
+function analyze(){
+const text=document.getElementById("manuscript").value;
+const words=text.trim()?text.trim().split(/\s+/).length:0;
+const chapters=(text.match(/^\s*(chapter\s+([0-9]+|[ivxlcdm]+|one|two|three|four|five|six|seven|eight|nine|ten)\b|chapter\s+[0-9]+)/gim)||[]).length;
+document.getElementById("words").textContent=words.toLocaleString();
+document.getElementById("chapters").textContent=chapters;
+document.getElementById("characters").textContent=text.length.toLocaleString();
+document.getElementById("result").textContent=
+words===0?"Paste your manuscript to begin.":
+"Analysis complete. Your manuscript contains "+words.toLocaleString()+" words and "+chapters+" detected chapter headings.";
+}
+document.querySelectorAll('#checklist input').forEach(box=>{
+box.addEventListener('change',()=>{
+const total=document.querySelectorAll('#checklist input').length;
+const done=document.querySelectorAll('#checklist input:checked').length;
+document.getElementById('progress').textContent=done+" of "+total+" tasks completed";
+});
+});
+</script>
+</body>
+</html>
